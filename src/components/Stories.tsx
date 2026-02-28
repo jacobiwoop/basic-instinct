@@ -12,7 +12,7 @@ const stories = [
   { id: 9, name: 'emily.w', img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' },
 ];
 
-export const Stories = () => {
+export const Stories = ({ onClickStory }: { onClickStory?: (username: string) => void }) => {
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between mb-4">
@@ -24,7 +24,7 @@ export const Stories = () => {
 
       <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
         {stories.map((story) => (
-          <div key={story.id} className="flex flex-col items-center gap-2 min-w-[80px] cursor-pointer group">
+          <div key={story.id} className="flex flex-col items-center gap-2 min-w-[80px] cursor-pointer group" onClick={() => onClickStory?.(story.name)}>
             <div className="w-20 h-20 rounded-full p-[3px] bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 group-hover:scale-105 transition-transform duration-200">
               <div className="w-full h-full rounded-full border-2 border-white overflow-hidden">
                 <img 

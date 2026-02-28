@@ -204,9 +204,10 @@ const posts = [
 interface FeedProps {
   onOpenChat: (id: number) => void;
   isChatActive: boolean;
+  onClickCard?: (username: string) => void;
 }
 
-export const Feed = ({ onOpenChat, isChatActive }: FeedProps) => {
+export const Feed = ({ onOpenChat, isChatActive, onClickCard }: FeedProps) => {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
@@ -220,10 +221,13 @@ export const Feed = ({ onOpenChat, isChatActive }: FeedProps) => {
         </div>
       </div>
 
-      <div className={`columns-1 md:columns-2 gap-6 space-y-6 ${isChatActive ? 'lg:columns-2' : 'lg:columns-3'}`}>
+      <div className={`columns-1 md:columns-2 gap-6 space-y-6 ${isChatActive ? 'xl:columns-2' : 'xl:columns-3'}`}>
         {posts.map((post) => (
           <div key={post.id} className="break-inside-avoid group cursor-pointer">
-            <div className="relative rounded-3xl overflow-hidden mb-3">
+            <div
+              className="relative rounded-3xl overflow-hidden mb-3 cursor-pointer"
+              onClick={() => onClickCard?.(post.user.name)}
+            >
               <img 
                 src={post.image} 
                 alt="Post" 
@@ -251,7 +255,10 @@ export const Feed = ({ onOpenChat, isChatActive }: FeedProps) => {
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${post.user.status === 'online' ? 'bg-green-500' : 'bg-gray-400'}`}></div>
-                <span className="text-sm font-bold text-gray-800">{post.user.name}</span>
+                <span
+                  className="text-sm font-bold text-gray-800 cursor-pointer hover:underline"
+                  onClick={() => onClickCard?.(post.user.name)}
+                >{post.user.name}</span>
               </div>
               
               <div className="flex items-center gap-4 text-gray-500 text-sm">
@@ -260,7 +267,7 @@ export const Feed = ({ onOpenChat, isChatActive }: FeedProps) => {
                   <span>{post.likes}</span>
                 </div>
                 <button 
-                  onClick={() => onOpenChat((post.id % 7) + 1)} 
+                  onClick={(e) => { e.stopPropagation(); onOpenChat((post.id % 7) + 1); }} 
                   className="flex items-center gap-1 hover:text-blue-500 transition-colors"
                 >
                   <MessageCircle size={16} />

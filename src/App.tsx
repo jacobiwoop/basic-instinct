@@ -18,6 +18,7 @@ export default function App() {
         setCollapsed={setSidebarCollapsed} 
         mobileMenuOpen={mobileMenuOpen}
         setMobileMenuOpen={setMobileMenuOpen}
+        onNavigate={() => {}}
       />
       
       {/* Right Column: Header + Content/Chat */}

@@ -3,9 +3,10 @@ import { Search, Home, MessageCircle, Heart, Plus, User, Menu } from 'lucide-rea
 interface HeaderProps {
   onOpenMobileMenu: () => void;
   onToggleChat: () => void;
+  onNavigateCredits?: () => void;
 }
 
-export const Header = ({ onOpenMobileMenu, onToggleChat }: HeaderProps) => {
+export const Header = ({ onOpenMobileMenu, onToggleChat, onNavigateCredits }: HeaderProps) => {
   return (
     <header className="flex items-center justify-between py-6 px-8 h-[92px] border-b border-gray-100 bg-white sticky top-0 z-10">
       <div className="flex items-center gap-2 md:gap-4 flex-1 max-w-sm min-w-0">

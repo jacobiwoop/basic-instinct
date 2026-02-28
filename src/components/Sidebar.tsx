@@ -18,9 +18,10 @@ interface SidebarProps {
   setCollapsed: (collapsed: boolean) => void;
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (open: boolean) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const Sidebar = ({ collapsed, setCollapsed, mobileMenuOpen, setMobileMenuOpen }: SidebarProps) => {
+export const Sidebar = ({ collapsed, setCollapsed, mobileMenuOpen, setMobileMenuOpen, onNavigate }: SidebarProps) => {
   const handleItemClick = () => {
     if (window.innerWidth < 768) {
       setMobileMenuOpen(false);
@@ -75,11 +76,11 @@ export const Sidebar = ({ collapsed, setCollapsed, mobileMenuOpen, setMobileMenu
 
         {/* Navigation */}
         <nav className="flex-1 space-y-2">
-          <NavItem icon={<Grid size={20} />} label="Feed" active collapsed={collapsed} onClick={handleItemClick} />
+          <NavItem icon={<Grid size={20} />} label="Feed" active collapsed={collapsed} onClick={() => { onNavigate('/'); handleItemClick(); }} />
           <NavItem icon={<Compass size={20} />} label="Explore" collapsed={collapsed} onClick={handleItemClick} />
           <NavItem icon={<Bell size={20} />} label="Notifications" collapsed={collapsed} onClick={handleItemClick} />
-          <NavItem icon={<Send size={20} />} label="Direct" collapsed={collapsed} onClick={handleItemClick} />
-          <NavItem icon={<BarChart2 size={20} />} label="Stats" collapsed={collapsed} onClick={handleItemClick} />
+          <NavItem icon={<Send size={20} />} label="Messages" collapsed={collapsed} onClick={() => { onNavigate('/messages'); handleItemClick(); }} />
+          <NavItem icon={<BarChart2 size={20} />} label="Acheter 🪙" collapsed={collapsed} onClick={() => { onNavigate('/credits'); handleItemClick(); }} />
           <NavItem icon={<Settings size={20} />} label="Settings" collapsed={collapsed} onClick={handleItemClick} />
           <NavItem icon={<LogOut size={20} />} label="Logout" collapsed={collapsed} onClick={handleItemClick} />
         </nav>
