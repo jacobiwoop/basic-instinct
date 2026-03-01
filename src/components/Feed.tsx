@@ -221,7 +221,7 @@ export const Feed = ({ onOpenChat, isChatActive, onClickCard }: FeedProps) => {
         </div>
       </div>
 
-      <div className={`columns-1 md:columns-2 gap-6 space-y-6 ${isChatActive ? 'xl:columns-2' : 'xl:columns-3'}`}>
+      <div className={`columns-2 gap-2 md:gap-6 space-y-2 md:space-y-6 ${isChatActive ? 'xl:columns-2' : 'xl:columns-3'}`}>
         {posts.map((post) => (
           <div key={post.id} className="break-inside-avoid group cursor-pointer">
             <div

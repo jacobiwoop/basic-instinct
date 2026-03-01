@@ -64,11 +64,11 @@ export const Sidebar = ({ collapsed, setCollapsed, mobileMenuOpen, setMobileMenu
         <div className={`mb-10 flex ${collapsed ? 'md:justify-center' : ''}`}>
           {collapsed ? (
             <>
-              <Instagram size={24} className="hidden md:block" />
-              <h1 className="font-serif text-2xl italic font-bold tracking-wide md:hidden">Instagram</h1>
+              <img src="/logo.png" alt="Basic Instinct" className="hidden md:block w-10 h-10 object-contain" />
+              <img src="/logo.png" alt="Basic Instinct" className="md:hidden h-10 object-contain" />
             </>
           ) : (
-            <h1 className="font-serif text-2xl italic font-bold tracking-wide">Instagram</h1>
+            <img src="/logo.png" alt="Basic Instinct" className="h-14 object-contain" />
           )}
         </div>
 
@@ -77,16 +77,19 @@ export const Sidebar = ({ collapsed, setCollapsed, mobileMenuOpen, setMobileMenu
         {/* Navigation */}
         <nav className="flex-1 space-y-2">
           <NavItem icon={<Grid size={20} />} label="Feed" active collapsed={collapsed} onClick={() => { onNavigate('/'); handleItemClick(); }} />
-          <NavItem icon={<Compass size={20} />} label="Explore" collapsed={collapsed} onClick={handleItemClick} />
-          <NavItem icon={<Bell size={20} />} label="Notifications" collapsed={collapsed} onClick={handleItemClick} />
+          <NavItem icon={<Compass size={20} />} label="Explore" collapsed={collapsed} onClick={() => { onNavigate('/explore'); handleItemClick(); }} />
+          <NavItem icon={<Bell size={20} />} label="Notifications" collapsed={collapsed} onClick={() => { onNavigate('/notifications'); handleItemClick(); }} />
           <NavItem icon={<Send size={20} />} label="Messages" collapsed={collapsed} onClick={() => { onNavigate('/messages'); handleItemClick(); }} />
           <NavItem icon={<BarChart2 size={20} />} label="Acheter 🪙" collapsed={collapsed} onClick={() => { onNavigate('/credits'); handleItemClick(); }} />
-          <NavItem icon={<Settings size={20} />} label="Settings" collapsed={collapsed} onClick={handleItemClick} />
-          <NavItem icon={<LogOut size={20} />} label="Logout" collapsed={collapsed} onClick={handleItemClick} />
+          <NavItem icon={<Settings size={20} />} label="Settings" collapsed={collapsed} onClick={() => { onNavigate('/settings'); handleItemClick(); }} />
+          <NavItem icon={<LogOut size={20} />} label="Logout" collapsed={collapsed} onClick={() => { onNavigate('/'); handleItemClick(); }} />
         </nav>
 
         <div className="mt-8 pt-6 border-t border-gray-300/30">
-          <button className={`flex items-center gap-4 text-gray-700 hover:text-black transition-colors px-4 py-2 w-full ${collapsed ? 'md:justify-center' : ''}`}>
+          <button 
+            onClick={() => { onNavigate('/'); handleItemClick(); }}
+            className={`flex items-center gap-4 text-gray-700 hover:text-black transition-colors px-4 py-2 w-full ${collapsed ? 'md:justify-center' : ''}`}
+          >
             <LogOut size={20} />
             <span className={`font-medium ${collapsed ? 'md:hidden' : ''}`}>Logout</span>
           </button>

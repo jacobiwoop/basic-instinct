@@ -7,7 +7,7 @@ import {
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 type ProfileTab = 'details' | 'game' | 'pictures' | 'friends';
-interface OutletContext { openChat: (id: number) => void; }
+interface OutletContext { openChat: (id: number) => void; activeChatId: number | null; }
 
 // ─── Mock Creator ───────────────────────────────────────────────────────────
 const CREATOR = {
@@ -56,7 +56,7 @@ const ABOUT_CARDS = (a: typeof CREATOR.about) => [
 export const ProfilePage = () => {
   const { username } = useParams<{ username: string }>();
   const navigate      = useNavigate();
-  const { openChat }  = useOutletContext<OutletContext>();
+  const { openChat, activeChatId } = useOutletContext<OutletContext>();
 
   const [activeTab, setActiveTab] = useState<ProfileTab>('details');
   const [message,   setMessage]   = useState('');
@@ -82,7 +82,7 @@ export const ProfilePage = () => {
   ];
 
   return (
-    <div className="-mx-8 min-h-screen bg-gray-50">
+    <div className="-mx-8 min-h-screen bg-gray-100">
 
       {/* ── Back ── */}
       <button
@@ -100,7 +100,7 @@ export const ProfilePage = () => {
         <div className="flex-1 min-w-0">
 
           {/* ── [1] Onglets ── */}
-          <div className="flex bg-white border-b border-gray-200 px-2">
+          <div className="flex bg-white border-b border-gray-300 px-2">
             {tabs.map(tab => (
               <button
                 key={tab.id}
@@ -117,10 +117,10 @@ export const ProfilePage = () => {
           </div>
 
           {/* ── [2] Bandeau Nom ── */}
-          <div className="px-5 py-3 bg-white border-b border-gray-100">
+          <div className="px-5 py-3 bg-white border-b border-gray-200">
             <p className="text-sm">
               <span className="text-gray-900 font-bold text-base">{CREATOR.name} ({CREATOR.age})</span>
-              <span className="text-gray-400 ml-2">from {CREATOR.country}</span>
+              <span className="text-gray-300 ml-2">from {CREATOR.country}</span>
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export const ProfilePage = () => {
               </div>
 
               {/* ── [4] Barre rating ── */}
-              <div className="flex items-center gap-3 px-5 py-3 bg-white shadow-sm text-sm">
+              <div className="flex items-center gap-3 px-5 py-3 bg-white shadow text-sm">
                 <div className="flex items-center gap-1">
                   {[1,2,3,4,5].map(i => (
                     <Star key={i} size={13} className={i <= Math.round(CREATOR.rating) ? 'text-orange-400 fill-orange-400' : 'text-gray-300 fill-gray-300'} />
@@ -152,14 +152,14 @@ export const ProfilePage = () => {
                   <span className="text-orange-500 font-bold ml-1">{CREATOR.rating}</span>
                 </div>
                 <span className="text-gray-300">|</span>
-                <button className="text-gray-500 hover:underline">to gallery</button>
-                <span className="text-gray-300">|</span>
-                <button className="text-gray-500 hover:underline">Comments (2)</button>
+                <button className="text-gray-400 hover:text-gray-700 hover:underline">to gallery</button>
+                <span className="text-gray-200">|</span>
+                <button className="text-gray-400 hover:text-gray-700 hover:underline">Comments (2)</button>
               </div>
 
               {/* ── [5] YOUR MESSAGE ── */}
-              <div className="bg-white shadow-sm px-5 py-4">
-                <p className="text-xs font-bold tracking-widest text-gray-500 mb-3">YOUR MESSAGE</p>
+              <div className="bg-white shadow px-5 py-4">
+                <p className="text-xs font-bold tracking-widest text-orange-500 mb-3">YOUR MESSAGE</p>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -179,7 +179,7 @@ export const ProfilePage = () => {
               </div>
 
               {/* ── [6] Grille d'actions (2× mobile / 3× desktop) ── */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-gray-100 overflow-hidden shadow-sm">
+              <div className={`grid gap-px bg-gray-100 overflow-hidden shadow-sm ${activeChatId ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`}>
                 {actionBtns.map((btn, i) => (
                   <button
                     key={i}
@@ -187,20 +187,20 @@ export const ProfilePage = () => {
                     className="flex items-center gap-2.5 px-4 py-3.5 bg-white hover:bg-gray-50 transition-colors text-sm"
                   >
                     <span className={btn.accent}>{btn.icon}</span>
-                    <span className="text-gray-700 font-medium">{btn.label}</span>
+                    <span className="text-gray-600 font-medium">{btn.label}</span>
                   </button>
                 ))}
               </div>
 
               {/* ── [7a] ABOUT ME ── */}
-              <div className="bg-white shadow-sm p-5">
-                <p className="text-xs font-bold tracking-widest text-gray-500 mb-4">ABOUT ME</p>
+              <div className="bg-white shadow p-5">
+                <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-4">ABOUT ME</p>
                 <div className="grid grid-cols-3 gap-2 mb-5">
                   {ABOUT_CARDS(CREATOR.about).map((c, i) => (
-                    <div key={i} className="border border-gray-100 bg-gray-50 p-3 text-center shadow-sm">
+                    <div key={i} className="border border-gray-200 bg-gray-50 p-3 text-center shadow-sm">
                       <div className="text-xl mb-1">{c.icon}</div>
-                      <p className="text-gray-500 text-[10px] font-semibold uppercase tracking-wide mb-0.5">{c.label}</p>
-                      <p className="text-gray-800 text-xs font-medium">{c.value}</p>
+                      <p className="text-gray-400 text-[10px] font-semibold uppercase tracking-wide mb-0.5">{c.label}</p>
+                      <p className="text-gray-700 text-xs font-semibold">{c.value}</p>
                     </div>
                   ))}
                 </div>
@@ -213,25 +213,25 @@ export const ProfilePage = () => {
                     ['Country',   CREATOR.about.country],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between text-sm border-b border-gray-100 pb-2">
-                      <span className="text-gray-500">{label}</span>
-                      <span className="text-gray-900 font-medium">{value}</span>
+                      <span className="text-gray-400">{label}</span>
+                      <span className="text-gray-700 font-medium">{value}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* ── [7b] INFOS ── */}
-              <div className="bg-white shadow-sm p-5">
-                <p className="text-xs font-bold tracking-widest text-gray-500 mb-4">INFOS</p>
+              <div className="bg-white shadow p-5">
+                <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-4">INFOS</p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {CREATOR.tags.map(tag => (
-                    <span key={tag} className="bg-gray-100 text-gray-700 text-xs px-2.5 py-1 font-medium border border-gray-200 hover:bg-gray-200 cursor-pointer transition-colors">
+                    <span key={tag} className="bg-gray-100 text-gray-600 text-xs px-2.5 py-1 font-medium border border-gray-200 hover:bg-gray-200 cursor-pointer transition-colors">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <p className="text-sm font-semibold text-gray-800 mb-3">My preferences</p>
+                <p className="text-sm font-semibold text-gray-700 mb-3">My preferences</p>
 
                 <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide mb-2">What I'm looking for</p>
                 <div className="flex items-center gap-2 mb-4">
@@ -239,22 +239,22 @@ export const ProfilePage = () => {
                   <span className="text-gray-700 text-sm">{CREATOR.preferences.lookingFor}</span>
                 </div>
 
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">What I'd like to experience</p>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">What I'd like to experience</p>
                 <div className="space-y-1.5 mb-4">
                   {CREATOR.preferences.wouldLike.map(item => (
                     <div key={item} className="flex items-center gap-2">
                       <CheckCircle2 size={15} className="text-green-500 flex-shrink-0" />
-                      <span className="text-gray-700 text-sm">{item}</span>
+                      <span className="text-gray-500 text-sm">{item}</span>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">What turns me on</p>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">What turns me on</p>
                 <div className="space-y-1.5">
                   {CREATOR.preferences.turnsOn.map(item => (
                     <div key={item} className="flex items-center gap-2">
                       <CheckCircle2 size={15} className="text-green-500 flex-shrink-0" />
-                      <span className="text-gray-700 text-sm">{item}</span>
+                      <span className="text-gray-500 text-sm">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -264,7 +264,7 @@ export const ProfilePage = () => {
 
           {activeTab === 'pictures' && (
             <div className="p-4">
-              <div className="bg-white shadow-sm p-5">
+              <div className="bg-white shadow p-5">
               <div className="grid grid-cols-3 gap-3">
                 {[...Array(CREATOR.pictureCount)].map((_, i) => (
                   <div key={i} className="relative aspect-square rounded-xl overflow-hidden group cursor-pointer shadow-sm">
@@ -299,11 +299,11 @@ export const ProfilePage = () => {
         {/* ══════════════════════════════
             COLONNE DROITE — CAMS
         ══════════════════════════════ */}
-        <div className="hidden xl:block w-64 flex-shrink-0 border-l border-gray-200 bg-white">
+        <div className="hidden xl:block w-64 flex-shrink-0 border-l border-gray-300 bg-gray-50">
 
           {/* ── En-tête CAMS ── */}
           <div className="px-4 py-3 border-b border-gray-100">
-            <span className="text-xs font-bold tracking-widest text-gray-600">CAMS</span>
+            <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase">CAMS</span>
           </div>
 
           {/* ── Cards CAMS ── */}
@@ -339,7 +339,7 @@ export const ProfilePage = () => {
                 <div className="flex items-center justify-between px-3 py-2 bg-gray-50 group-hover:bg-gray-100 transition-colors">
                   <div className="flex items-center gap-1.5">
                     <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cam.isLive ? 'bg-green-500' : 'bg-gray-300'}`} />
-                    <span className="text-gray-800 text-xs font-semibold truncate">{cam.name} ({cam.age})</span>
+                    <span className="text-gray-700 text-xs font-semibold truncate">{cam.name} ({cam.age})</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-gray-400">
                     <Camera       size={13} className="hover:text-gray-700" />

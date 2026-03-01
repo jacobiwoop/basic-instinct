@@ -6,6 +6,9 @@ import { LivePage } from '../pages/LivePage';
 import { MessagesPage } from '../pages/MessagesPage';
 import { CreditsPage } from '../pages/CreditsPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
+import { ExplorePage } from '../pages/ExplorePage';
+import { NotificationsPage } from '../pages/NotificationsPage';
+import { SettingsPage } from '../pages/SettingsPage';
 
 const router = createBrowserRouter([
   {
@@ -14,6 +17,9 @@ const router = createBrowserRouter([
     children: [
       { index: true,           element: <HomePage /> },
       { path: 'profile/:username', element: <ProfilePage /> },
+      { path: 'explore',       element: <ExplorePage /> },
+      { path: 'notifications', element: <NotificationsPage /> },
+      { path: 'settings',      element: <SettingsPage /> },
       { path: 'live/:id',      element: <LivePage /> },
       { path: 'messages',      element: <MessagesPage /> },
       { path: 'messages/:userId', element: <MessagesPage /> },
